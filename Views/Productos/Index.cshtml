@@ -1,0 +1,81 @@
+﻿@model IEnumerable<WebAppParcial1.Models.Producto>
+
+@{
+	ViewData["Title"] = "Index";
+	var totalProduc = Model.Count(p => p.Favorito == false);
+	var totalProducFav = Model.Count(p => p.Favorito == true);
+}
+
+<h1>Lista de Todos los Productos</h1>
+
+@if (Model != null && Model.Count() > 0)
+{
+
+	<p>
+		<a asp-action="Create">Cargar Nuevo Producto</a>
+	</p>
+
+	<div class="mb-3">
+		<span class="badge bg-success">
+			Total Productos: @totalProduc
+		</span>
+
+		<span class="badge bg-warning text-dark">
+			Total Productos Favoritos: @totalProducFav
+		</span>
+	</div>
+
+	<table class="table">
+		<thead class="table-dark">
+			<tr>
+				<th>
+					@Html.DisplayNameFor(model => model.Nombre)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Precio)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Marca)
+				</th>
+				<th>
+					@Html.DisplayNameFor(model => model.Favorito)
+				</th>
+				<th>
+					Categoria
+				</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr>
+					<td>
+						@Html.DisplayFor(modelItem => item.Nombre)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Precio)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Marca)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Favorito)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.categoria.Nombre)
+					</td>
+					<td>
+						<a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+						<a asp-action="Details" asp-route-id="@item.Id">Detalles</a> |
+						<a asp-action="Delete" asp-route-id="@item.Id">Eliminar</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+else
+{
+	<h2 style="color: red">No hay Productos registrados</h2>
+}
